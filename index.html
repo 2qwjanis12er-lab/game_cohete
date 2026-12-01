@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🚀 Cohete Orion-1 · Taller de Prototipado</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;font-family:system-ui,sans-serif;background:#3a3f4b;color:#2b1d12;user-select:none}
+#t{position:absolute;inset:2.5% 2%;border-radius:14px;border-bottom:10px solid #8a6238;box-shadow:0 20px 50px #0008;overflow:hidden;background:repeating-linear-gradient(92deg,#c9a074 0 3px,#c29868 3px 7px,#caa277 7px 15px),#c49a6c}
+.prop{position:absolute;font-size:clamp(18px,3vw,32px);filter:drop-shadow(2px 3px 2px #0005);pointer-events:none}
+h1{text-align:center;margin:10px 0 0;font-size:clamp(18px,3.5vw,30px)}
+#main{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px;height:62%}
+.paper{background:#e8f1ff;background-image:linear-gradient(#9bc0f533 1px,transparent 1px),linear-gradient(90deg,#9bc0f533 1px,transparent 1px);background-size:16px 16px;border:2px dashed #5b86c4;border-radius:8px;box-shadow:4px 6px 0 #0003;padding:6px}
+#bp{width:clamp(150px,26vw,230px);height:clamp(170px,38vh,280px);display:block}
+.pt{opacity:0;transform-box:fill-box;transform-origin:center}.pt.on{opacity:1;animation:pop .35s}
+@keyframes pop{0%{transform:scale(1.8)}100%{transform:scale(1)}}
+#side{width:min(340px,92%);display:flex;flex-direction:column;gap:10px}
+#pr,#ch{background:#fff8e8;border-radius:8px;padding:10px;font-weight:700;box-shadow:3px 4px 0 #0003}
+#ch{display:none}
+.part{position:absolute;bottom:7%;background:#ddd;border-radius:10px;padding:8px 12px;font-weight:800;box-shadow:3px 4px 0 #0004;display:flex;align-items:center;gap:6px;touch-action:none;transition:left .3s,top .3s,bottom .3s}
+.part i{font-style:normal;font-size:28px}
+#meter{position:relative;height:26px;background:#444;border-radius:13px;overflow:hidden;margin:8px 0}
+#zone{position:absolute;left:40%;width:20%;top:0;bottom:0;background:#3ddc84}#mk{position:absolute;top:0;bottom:0;width:6px;background:#fff}
+.go{background:#e8412c;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;font-size:16px;box-shadow:0 4px 0 #8a2417}
+.launch{animation:lau 2.4s ease-in forwards}@keyframes lau{0%{transform:translate(0)}10%{transform:translate(3px,2px)}20%{transform:translate(-3px,-2px)}100%{transform:translateY(-120vh)}}
+#alt{position:absolute;right:16px;top:60px;background:#111c;color:#7fe;padding:6px 10px;border-radius:8px;font-weight:800;display:none;z-index:4}
+#nar{position:absolute;left:12px;bottom:10px;max-width:min(420px,70%);display:flex;gap:8px;align-items:center;background:#1c1c28ee;color:#fff;border-radius:14px;padding:8px 12px;font-size:clamp(12px,1.8vw,15px);z-index:6}#nar i{font-style:normal;font-size:28px}
+#win{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#fff;text-align:center;z-index:9;padding:20px}#win.on{display:flex}
+</style></head><body>
+<div id="t">
+<span class="prop" style="left:5%;bottom:3%;transform:rotate(-20deg)">🪛</span><span class="prop" style="left:24%;bottom:2%">🔩</span><span class="prop" style="left:40%;bottom:3%;transform:rotate(30deg)">⚙️</span><span class="prop" style="left:58%;bottom:2%">📏</span><span class="prop" style="left:75%;bottom:3%">🔧</span><span class="prop" style="left:90%;bottom:4%">✏️</span><span class="prop" style="right:3%;top:10%">☕</span><span class="prop" style="left:3%;top:10%">📐</span>
+<h1>🚀 Cohete Orion-1</h1>
+<div id="main"><div class="paper"><svg id="bp" viewBox="0 0 200 260"></svg></div>
+<div id="side"><div id="pr"></div><div id="ch"><b>Carga de combustible</b><div id="meter"><div id="zone"></div><div id="mk"></div></div><button class="go" id="gb">🔥 ¡LANZAR!</button></div></div></div>
+<div id="alt"></div>
+<div id="nar"><i>🎙️</i><span id="nt">Arrastra las piezas de la mesa al plano.</span></div>
+<div id="win"><h2 style="font-size:clamp(24px,5vw,40px);margin:0">🏆 ¡Misión cumplida!</h2><p>El Orion-1 llegó a la órbita.</p><button class="go" onclick="location.reload()">Jugar otra vez</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);let ac;const A=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()};
+function tone(f,d=.12,t='square',v=.12,w=0,f2){A();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+const ok=()=>{tone(660,.08);tone(990,.12,'square',.12,.08)},bad=()=>tone(150,.25,'sawtooth',.15,0,70);
+function say(t){$('#nt').textContent=t;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=1.08;u.pitch=1.15;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><text y='28' font-size='28'>🚀</text></svg>`;
+document.head.insertAdjacentHTML('beforeend',`<style>*{cursor:url("data:image/svg+xml,${encodeURIComponent(svg)}") 4 30,auto !important}</style>`);
+const P=[['Cuerpo','🛢️'],['Aletas','🔺'],['Cono de nariz','🔻'],['Motor','🔥']],S=['Cuerpo listo. Ahora arrastra las aletas.','Aletas fijas. Falta el cono de nariz.','Muy aerodinámico. Último paso: el motor.'];
+$('#bp').innerHTML=`<g class="pt"><rect x="70" y="80" width="60" height="110" rx="6" fill="#e9eef7" stroke="#334" stroke-width="3"/><circle cx="100" cy="125" r="12" fill="#6ac1ff" stroke="#334" stroke-width="3"/></g>
+<g class="pt"><polygon points="70,150 40,200 70,190" fill="#e8412c" stroke="#334" stroke-width="3"/><polygon points="130,150 160,200 130,190" fill="#e8412c" stroke="#334" stroke-width="3"/></g>
+<g class="pt"><polygon points="70,80 130,80 100,25" fill="#e8412c" stroke="#334" stroke-width="3"/></g>
+<g class="pt"><rect x="84" y="190" width="32" height="14" fill="#667" stroke="#334" stroke-width="3"/><polygon points="88,204 112,204 100,240" fill="#ffb454"/><polygon points="94,204 106,204 100,226" fill="#fff36b"/></g>`;
+let step=0,pos=[6,26,46,66].sort(()=>Math.random()-.5);const t=$('#t');
+const pr=()=>$('#pr').textContent='Paso '+(step+1)+'/4 · Arrastra: '+P[step][0];pr();
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='part';d.innerHTML=`<i>${p[1]}</i>${p[0]}`;d.style.left=pos[i]+'%';t.appendChild(d);let ox=0,oy=0,on=0;
+d.onpointerdown=e=>{A();on=1;ox=e.offsetX;oy=e.offsetY;d.setPointerCapture(e.pointerId);d.style.transition='none';d.style.zIndex=5;tone(400,.05,'triangle')};
+d.onpointermove=e=>{if(!on)return;const r=t.getBoundingClientRect();d.style.left=e.clientX-r.left-ox+'px';d.style.top=e.clientY-r.top-oy+'px';d.style.bottom='auto'};
+d.onpointerup=e=>{on=0;const r=$('#bp').getBoundingClientRect(),inn=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+ if(inn&&i===step){ok();d.style.display='none';$('#bp').children[i].classList.add('on');step++;if(step<4){say(S[step-1]);pr()}else fuel()}
+ else{bad();say(inn?'Esa no va ahora. Necesito: '+P[step][0]:'Suéltala sobre el plano azul.');d.style.transition='';d.style.zIndex=1;d.style.top='';d.style.bottom='7%';d.style.left=pos[i]+'%'}}});
+say('Proyecto Orion-1. Arrastra el cuerpo de la mesa al plano.');
+function fuel(){$('#pr').textContent='¡Armado! Ahora el lanzamiento.';$('#ch').style.display='block';say('Lanza cuando la barra blanca pase por la zona verde.');const t0=Date.now();let p=0,live=1;
+ const iv=setInterval(()=>{p=(Math.sin((Date.now()-t0)/350)+1)/2*100;$('#mk').style.left=`calc(${p}% - 3px)`},16);
+ $('#gb').onclick=()=>{if(!live)return;if(p>=40&&p<=60){live=0;clearInterval(iv);count()}else{bad();say(p<40?'Muy pronto, poca presión.':'Demasiado tarde, sobrepresión.')}}}
+function count(){let n=3;const c=setInterval(()=>{if(n>0){say(String(n));tone(500,.15,'square',.15);n--}else{clearInterval(c);go()}},900);say('Tres');}
+function go(){say('¡Despegue!');tone(60,2.4,'sawtooth',.2,0,500);tone(90,2.4,'square',.1,0,900);$('#bp').classList.add('launch');const a=$('#alt');a.style.display='block';let h=0;
+ const iv=setInterval(()=>{h+=Math.round(h/12+15);a.textContent='Altitud: '+h+' m';if(h>9000){clearInterval(iv)}},80);
+ setTimeout(()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.12,i*.12));$('#win').classList.add('on');say('¡Misión cumplida! El Orion uno llegó a la órbita.')},2600)}
+</script></body></html>
